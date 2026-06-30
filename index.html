@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Вероники</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .heart-container {
+            position: relative;
+            width: 600px;
+            height: 600px;
+        }
+
+        .love-word {
+            position: absolute;
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+            color: #ffb3d9;
+            /* Неоновое свечение, как на скриншоте */
+            text-shadow: 0 0 5px #ff1493, 0 0 10px #ff1493, 0 0 20px #ff1493;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            /* Плавное проявление и мерцание */
+            animation: fadeInNeon 3s forwards, pulseNeon 2s infinite alternate ease-in-out;
+        }
+
+        .center-text {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #ff69b4, 0 0 30px #ff69b4;
+            opacity: 0;
+            animation: fadeInText 2s forwards;
+            animation-delay: 2.5s; /* Появится, когда сердце достроится */
+        }
+
+        /* Анимация плавного появления букв по очереди */
+        @keyframes fadeInNeon {
+            to { opacity: 1; }
+        }
+
+        /* Эффект мерцания неоновой лампы */
+        @keyframes pulseNeon {
+            0%, 100% {
+                text-shadow: 0 0 5px #ff1493, 0 0 10px #ff1493, 0 0 20px #ff1493;
+                filter: brightness(1);
+            }
+            50% {
+                text-shadow: 0 0 3px #ff1493, 0 0 7px #ff1493, 0 0 15px #ff1493;
+                filter: brightness(0.85);
+            }
+            /* Имитация редкого случайного подмигивания */
+            87%, 89% { filter: brightness(0.3); }
+        }
+
+        @keyframes fadeInText {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-container" id="heart">
+        <div class="center-text">For Veronica<br><span style="font-size: 16px; color: #ffb3d9;">❤️</span></div>
+    </div>
+
+    <script>
+        const container = document.getElementById('heart');
+        const phrase = "I love you";
+        const totalWords = 65; // Сколько раз повторится фраза по контуру
+        const radiusScale = 14; // Размер сердца
+
+        // Математическое уравнение сердца (формула заимствована из графических референсов)
+        for (let i = 0; i < totalWords; i++) {
+            const t = (i / totalWords) * 2 * Math.PI;
+            
+            // Вычисляем координаты X и Y
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+
+            // Переводим в пиксели и центрируем внутри контейнера (300, 250)
+            const posX = 300 + x * radiusScale;
+            const posY = 250 - y * radiusScale; // Минус, так как в веб-координатах Y идет вниз
+
+            // Вычисляем угол наклона текста, чтобы он красиво ложился по форме
+            const angle = Math.atan2(-y, x) * (180 / Math.PI);
+
+            // Создаем элемент с текстом
+            const wordDiv = document.createElement('div');
+            wordDiv.className = 'love-word';
+            wordDiv.innerText = phrase;
+            wordDiv.style.left = `${posX}px`;
+            wordDiv.style.top = `${posY}px`;
+            
+            // Вращаем текст по контуру
+            wordDiv.style.transform = `translate(-50%, -50%) rotate(${angle - 90}deg)`;
+
+            // Задержка появления (эффект того, что сердце "рисуется" на глазах)
+            wordDiv.style.animationDelay = `${i * 0.04}s, ${1 + i * 0.04}s`;
+
+            container.appendChild(wordDiv);
+        }
+    </script>
+</body>
+</html>
